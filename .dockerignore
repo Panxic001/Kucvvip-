@@ -1,0 +1,10 @@
+.git
+.github
+node_modules
+dist
+uploads
+.env
+.env.*
+!.env.example
+.DS_Store
+npm-debug.log*
