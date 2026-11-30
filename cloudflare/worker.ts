@@ -53,7 +53,7 @@ export class AppContainer extends DurableObject<Env> {
 
       container.start({
         image: container.images.app,
-        instance: "lite",
+        instance: "basic",
         enableInternet: true,
         env: runtimeEnv,
       });
