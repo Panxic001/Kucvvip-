@@ -8,9 +8,6 @@
     {
       "class_name": "AppContainer",
       "scheduling_policy": "durable_object",
-      "max_instances": 1,
-      "instances": 1,
-      "instance_type": "lite",
       "images": {
         "app": {
           "dockerfile": "./Dockerfile"
