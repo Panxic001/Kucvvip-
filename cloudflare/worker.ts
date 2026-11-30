@@ -31,7 +31,6 @@ export class AppContainer extends DurableObject<Env> {
     const url = new URL(request.url);
     url.protocol = "http:";
     url.hostname = "container";
-    url.port = String(APP_PORT);
     const forwarded = new Request(url, request);
     forwarded.headers.delete("host");
     return this.ctx.container!.getTcpPort(APP_PORT).fetch(forwarded);
