@@ -14,30 +14,44 @@ export class AppContainer extends DurableObject<Env> {
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
-    const container = ctx.container!;
-    if (container.running) {
+    if (ctx.container.running) {
       void ctx.blockConcurrencyWhile(() =>
-        container.setInactivityTimeout(INACTIVITY_TIMEOUT_MS),
+        ctx.container.setInactivityTimeout(INACTIVITY_TIMEOUT_MS),
       );
     }
   }
 
   async fetch(request: Request): Promise<Response> {
-    this.starting ??= this.startAndWaitForPort().finally(() => {
-      this.starting = undefined;
-    });
-    await this.starting;
+    try {
+      this.starting ??= this.startAndWaitForPort().finally(() => {
+        this.starting = undefined;
+      });
+      await this.starting;
 
-    const url = new URL(request.url);
-    url.protocol = "http:";
-    url.hostname = "container";
-    const forwarded = new Request(url, request);
-    forwarded.headers.delete("host");
-    return this.ctx.container!.getTcpPort(APP_PORT).fetch(forwarded);
+      const url = new URL(request.url);
+      url.protocol = "http:";
+      url.hostname = "container";
+      const forwarded = new Request(url, request);
+      forwarded.headers.delete("host");
+      return await this.ctx.container.getTcpPort(APP_PORT).fetch(forwarded);
+    } catch (error) {
+      console.error("kuvvipgate application startup failed", error);
+      return new Response(
+        "Kuvvipgate backend is not ready yet. Configure the required application secrets (including DATABASE_URL and SENDGRID_API_KEY) in Cloudflare Worker Settings > Variables and Secrets, then try again.",
+        {
+          status: 503,
+          headers: {
+            "content-type": "text/plain; charset=utf-8",
+            "cache-control": "no-store",
+            "retry-after": "30",
+          },
+        },
+      );
+    }
   }
 
   private async startAndWaitForPort(): Promise<void> {
-    const container = this.ctx.container!;
+    const container = this.ctx.container;
     if (!container.running) {
       const runtimeEnv: Record<string, string> = {
         NODE_ENV: "production",
@@ -87,14 +101,20 @@ export default {
     return env.APP_CONTAINER.getByName(APP_INSTANCE).fetch(request);
   },
 
-  // Keep the existing in-process scheduled jobs alive while the app is in use.
-  // The application remains a single instance so timers and local uploads are not
-  // multiplied across independent app processes.
+  // Keep the single application instance warm for the existing in-process jobs.
+  // Startup errors are logged but do not make the scheduled Worker invocation fail.
   scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext): void {
     ctx.waitUntil(
-      env.APP_CONTAINER.getByName(APP_INSTANCE).fetch(
-        new Request("https://internal.invalid/"),
-      ).then((response) => response.body?.cancel()),
+      (async () => {
+        try {
+          const response = await env.APP_CONTAINER.getByName(APP_INSTANCE).fetch(
+            new Request("https://internal.invalid/"),
+          );
+          await response.body?.cancel();
+        } catch (error) {
+          console.error("kuvvipgate scheduled warm-up skipped", error);
+        }
+      })(),
     );
   },
 };
