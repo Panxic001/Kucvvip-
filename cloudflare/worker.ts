@@ -3,7 +3,6 @@ import { DurableObject } from "cloudflare:workers";
 interface Env {
   APP_CONTAINER: DurableObjectNamespace<AppContainer>;
   KVVIP_DB: D1Database;
-  D1_PROXY_TOKEN: string;
   [key: string]: unknown;
 }
 
@@ -24,13 +23,17 @@ function safeTokenEqual(expected: string, actual: string): boolean {
   return difference === 0;
 }
 
-async function handleD1Proxy(request: Request, env: Env): Promise<Response> {
+async function parseD1ProxyRequest(
+  request: Request,
+  expectedToken: string,
+  database: D1Database,
+): Promise<Response> {
   if (request.method !== "POST") {
     return new Response("Not found", { status: 404 });
   }
 
   const suppliedToken = request.headers.get("x-kvvip-d1-token") ?? "";
-  if (!env.D1_PROXY_TOKEN || !safeTokenEqual(env.D1_PROXY_TOKEN, suppliedToken)) {
+  if (!safeTokenEqual(expectedToken, suppliedToken)) {
     return new Response("Not found", { status: 404 });
   }
 
@@ -48,7 +51,7 @@ async function handleD1Proxy(request: Request, env: Env): Promise<Response> {
       return Response.json({ error: "Invalid D1 proxy request" }, { status: 400 });
     }
 
-    const statement = env.KVVIP_DB.prepare(body.sql).bind(...body.params);
+    const statement = database.prepare(body.sql).bind(...body.params);
     if (body.method === "run") {
       const result = await statement.run();
       return Response.json({
@@ -76,6 +79,26 @@ async function handleD1Proxy(request: Request, env: Env): Promise<Response> {
 
 export class AppContainer extends DurableObject<Env> {
   private starting: Promise<void> | undefined;
+  private readonly generatedSecrets = new Map<string, Promise<string>>();
+
+  private getPersistentSecret(key: string): Promise<string> {
+    const pending = this.generatedSecrets.get(key);
+    if (pending) return pending;
+
+    const value = (async () => {
+      const existing = await this.ctx.storage.get<string>(key);
+      if (existing) return existing;
+
+      const bytes = new Uint8Array(64);
+      crypto.getRandomValues(bytes);
+      const generated = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+      await this.ctx.storage.put(key, generated);
+      return generated;
+    })();
+
+    this.generatedSecrets.set(key, value);
+    return value;
+  }
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -87,6 +110,12 @@ export class AppContainer extends DurableObject<Env> {
   }
 
   async fetch(request: Request): Promise<Response> {
+    const requestUrl = new URL(request.url);
+    if (requestUrl.pathname === D1_PROXY_PATH) {
+      const expectedToken = await this.getPersistentSecret("d1-proxy-token");
+      return parseD1ProxyRequest(request, expectedToken, this.env.KVVIP_DB);
+    }
+
     try {
       this.starting ??= this.startAndWaitForPort().finally(() => {
         this.starting = undefined;
@@ -128,6 +157,9 @@ export class AppContainer extends DurableObject<Env> {
         if (typeof value === "string") runtimeEnv[key] = value;
       }
 
+      runtimeEnv.D1_PROXY_TOKEN ??= await this.getPersistentSecret("d1-proxy-token");
+      runtimeEnv.JWT_SECRET ??= await this.getPersistentSecret("jwt-secret");
+
       container.start({
         image: container.images.app,
         instance: "basic",
@@ -161,11 +193,7 @@ export class AppContainer extends DurableObject<Env> {
 }
 
 export default {
-  fetch(request: Request, env: Env): Promise<Response> | Response {
-    const url = new URL(request.url);
-    if (url.pathname === D1_PROXY_PATH) {
-      return handleD1Proxy(request, env);
-    }
+  fetch(request: Request, env: Env): Promise<Response> {
     return env.APP_CONTAINER.getByName(APP_INSTANCE).fetch(request);
   },
 
