@@ -32,4 +32,5 @@ jobs:
       - name: TypeScript check
         run: npm run check
       - name: Production build
+        if: always()
         run: npm run build
