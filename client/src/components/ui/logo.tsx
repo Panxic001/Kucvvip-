@@ -52,7 +52,7 @@ export function Logo({ className, size = "md", showText = true }: LogoProps) {
       </div>
       
       {showText && (
-        <span className="text-xl font-bold gradient-text">K-VVIP VIP</span>
+        <span className="text-xl font-bold gradient-text">K-VVIP</span>
       )}
     </div>
   );
