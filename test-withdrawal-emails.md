@@ -5,21 +5,21 @@
 ### 1. Withdrawal Request Submitted (Instant)
 - **Trigger**: User submits withdrawal request via `/api/withdraw`
 - **Function**: `sendWithdrawalRequestEmail()`
-- **Subject**: "Withdrawal Request Received | KUCOIN"
+- **Subject**: "Withdrawal Request Received | K-VVIP"
 - **Content**: Confirms request received, shows amount, crypto, address, status as "Pending Admin Review"
 - **Timing**: Sent immediately when withdrawal is created
 
 ### 2. Withdrawal Approved by Admin
 - **Trigger**: Admin approves withdrawal via `/api/admin/transactions/:transactionId/approve`
 - **Function**: `sendWithdrawalApprovedEmail()`
-- **Subject**: "Withdrawal Approved & Processed | KUCOIN"
+- **Subject**: "Withdrawal Approved & Processed | K-VVIP"
 - **Content**: Shows transaction approved, includes transaction hash, status as "✅ Completed"
 - **Timing**: Sent when admin clicks approve
 
 ### 3. Withdrawal Rejected by Admin
 - **Trigger**: Admin declines withdrawal via `/api/admin/transactions/:transactionId/decline`
 - **Function**: `sendWithdrawalRejectedEmail()`
-- **Subject**: "Withdrawal Request Declined | KUCOIN"
+- **Subject**: "Withdrawal Request Declined | K-VVIP"
 - **Content**: Shows decline reason, confirms funds returned to balance, status as "❌ Declined"
 - **Timing**: Sent when admin clicks decline
 
