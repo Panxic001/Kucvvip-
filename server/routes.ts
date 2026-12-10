@@ -37,7 +37,8 @@ import {
 import { trackVisitor } from "./services/visitorTracker";
 import { startDailySummaryJob } from "./services/dailySummaryJob";
 
-const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) throw new Error("JWT_SECRET must be configured before the application can start.");
 
 // Create uploads directory if it doesn't exist
 const uploadsDir = path.join(process.cwd(), 'uploads', 'deposit-proofs');
@@ -1604,7 +1605,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Generate a new token for the target user
       const token = jwt.sign(
         { userId: targetUser.id, username: targetUser.username },
-        process.env.JWT_SECRET || "your-secret-key",
+        JWT_SECRET,
         { expiresIn: "24h" }
       );
       
