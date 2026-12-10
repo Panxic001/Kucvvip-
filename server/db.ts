@@ -3,8 +3,8 @@ import * as schema from "@shared/schema";
 
 type ProxyResult = { rows: unknown[] };
 
-const proxyUrl = process.env.D1_PROXY_URL;
-const proxyToken = process.env.D1_PROXY_TOKEN;
+const proxyUrl: string = process.env.D1_PROXY_URL ?? "";
+const proxyToken: string = process.env.D1_PROXY_TOKEN ?? "";
 
 if (!proxyUrl || !proxyToken) {
   throw new Error("D1_PROXY_URL and D1_PROXY_TOKEN must be configured for the Cloudflare D1 database.");
