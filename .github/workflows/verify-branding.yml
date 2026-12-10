@@ -4,6 +4,7 @@ on:
     branches:
       - rebrand/k-vvip
       - cloudflare/d1-backend
+      - fix-isolate-vite-dev-bundle
   pull_request:
     branches:
       - main
