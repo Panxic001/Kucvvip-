@@ -80,7 +80,7 @@ export default function LiveTrading({ setActiveSection }: LiveTradingProps = {})
 
   // Place trade mutation
   const placeTradeMutation = useMutation({
-    mutationFn: async (tradeData: { tradeType: string; amount: string; duration: number; pair: string }) => {
+    mutationFn: async (tradeData: { tradeType: string; amount: string; duration: string; pair: string }) => {
       const response = await apiRequest("POST", "/api/trade", tradeData);
       return response.json();
     },

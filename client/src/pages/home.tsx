@@ -43,7 +43,7 @@ export default function Home() {
       <section className="py-20 px-4">
         <div className="container mx-auto text-center">
           <h1 className="text-5xl font-bold text-white mb-6">
-            KUCOIN VIP
+            K-VVIP
             <span className="gradient-text block">Trading Platform</span>
           </h1>
           <p className="text-xl text-[var(--kucoin-dark-100)] mb-8 max-w-2xl mx-auto">
@@ -73,7 +73,7 @@ export default function Home() {
       <section className="py-16 px-4">
         <div className="container mx-auto">
           <h2 className="text-3xl font-bold text-white text-center mb-12">
-            Why Choose KUCOIN VIP?
+            Why Choose K-VVIP?
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <Card className="dark-surface border-[var(--kucoin-dark-300)]">
@@ -154,7 +154,7 @@ export default function Home() {
             <Logo size="sm" />
           </div>
           <p className="text-[var(--kucoin-dark-100)]">
-            © 2017 KUCOIN VIP. All rights reserved. Trading platform.
+            © 2017 K-VVIP. All rights reserved. Trading platform.
           </p>
         </div>
       </footer>

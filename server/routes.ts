@@ -66,7 +66,7 @@ const upload = multer({
     if (file.mimetype.startsWith('image/') || file.mimetype === 'application/pdf') {
       cb(null, true);
     } else {
-      cb(new Error('Only image files and PDFs are allowed'), false);
+      cb(new Error('Only image files and PDFs are allowed') as never, false);
     }
   }
 });
@@ -245,7 +245,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         email: user.email,
         phone: user.mobileNumber,
         username: user.username,
-        createdAt: user.createdAt,
+        createdAt: user.createdAt ?? undefined,
         ipAddress: req.ip || req.headers['x-forwarded-for']?.toString(),
       });
       
@@ -667,7 +667,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       res.json(transaction);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Deposit error:", error);
       // Clean up uploaded file if there's an error
       if (req.file) {
@@ -681,8 +681,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // New deposit with TXID auto-validation endpoint
   app.post("/api/deposit/txid", authenticateToken, async (req: AuthRequest, res) => {
+    let depositData: z.infer<typeof depositWithTxidSchema> | undefined;
     try {
-      const depositData = depositWithTxidSchema.parse(req.body);
+      depositData = depositWithTxidSchema.parse(req.body);
       console.log("Deposit with TXID request:", depositData);
 
       // Validate TXID format
@@ -781,7 +782,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (error.code === '23505') { // Unique constraint violation
         notifyError({
           type: 'duplicate_txid',
-          details: `Duplicate TXID submission attempt: ${depositData.transactionHash}`,
+          details: `Duplicate TXID submission attempt: ${depositData?.transactionHash ?? 'unknown'}`,
         });
         return res.status(400).json({ message: "This transaction hash has already been submitted" });
       }
@@ -1501,7 +1502,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const config = await storage.updateSiteConfig(configKey, qrCodeData, req.userId!, description);
       console.log("QR code upload successful");
       res.json({ message: "QR code uploaded successfully", config });
-    } catch (error) {
+    } catch (error: any) {
       console.error("QR upload error:", error);
       res.status(500).json({ message: "Failed to upload QR code", error: error.message });
     }

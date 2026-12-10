@@ -182,7 +182,7 @@ export class DatabaseStorage implements IStorage {
 
   async createTrade(tradeData: InsertTrade & { userId: number }): Promise<Trade> {
     const startTime = new Date();
-    const endTime = new Date(startTime.getTime() + tradeData.duration * 60 * 1000);
+    const endTime = new Date(startTime.getTime() + Number(tradeData.duration) * 60 * 1000);
     const entryPrice = "43250.00";
     
     const [trade] = await db
@@ -443,7 +443,7 @@ export class DatabaseStorage implements IStorage {
 
   async getAllTransactions(status?: string, page: number = 1, limit: number = 50): Promise<any[]> {
     const offset = (page - 1) * limit;
-    let query = db
+    const query = db
       .select({
         id: transactions.id,
         userId: transactions.userId,
@@ -466,11 +466,8 @@ export class DatabaseStorage implements IStorage {
         updatedAt: transactions.updatedAt,
       })
       .from(transactions)
-      .innerJoin(users, eq(transactions.userId, users.id));
-    
-    if (status) {
-      query = query.where(eq(transactions.status, status));
-    }
+      .innerJoin(users, eq(transactions.userId, users.id))
+      .where(status ? eq(transactions.status, status) : undefined);
     
     const results = await query.limit(limit).offset(offset).orderBy(desc(transactions.createdAt));
     
@@ -621,7 +618,7 @@ export class DatabaseStorage implements IStorage {
 
   async getAllKycRequests(status?: string, page: number = 1, limit: number = 50): Promise<any[]> {
     const offset = (page - 1) * limit;
-    let query = db
+    const query = db
       .select({
         id: kycVerifications.id,
         userId: kycVerifications.userId,
@@ -636,11 +633,8 @@ export class DatabaseStorage implements IStorage {
         reviewedAt: kycVerifications.reviewedAt,
       })
       .from(kycVerifications)
-      .innerJoin(users, eq(kycVerifications.userId, users.id));
-
-    if (status) {
-      query = query.where(eq(kycVerifications.status, status));
-    }
+      .innerJoin(users, eq(kycVerifications.userId, users.id))
+      .where(status ? eq(kycVerifications.status, status) : undefined);
 
     return await query.limit(limit).offset(offset).orderBy(desc(kycVerifications.submittedAt));
   }

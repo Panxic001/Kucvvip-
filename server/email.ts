@@ -41,7 +41,7 @@ export async function sendWelcomeEmail(userEmail: string, username: string): Pro
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8f9fa;">
       <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">KUCOIN</h1>
+          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">K-VVIP</h1>
         </div>
 
       </div>
@@ -49,7 +49,7 @@ export async function sendWelcomeEmail(userEmail: string, username: string): Pro
       <div style="background: white; padding: 30px; border-radius: 10px; margin-top: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <h2 style="color: #1a1a2e; margin-top: 0;">Hello ${username}!</h2>
         <p style="color: #666; font-size: 16px; line-height: 1.6;">
-          Welcome to KUCOIN! Your account has been successfully created and you're now ready to start your trading journey.
+          Welcome to K-VVIP! Your account has been successfully created and you're now ready to start your trading journey.
         </p>
         
         <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
@@ -78,7 +78,7 @@ export async function sendWelcomeEmail(userEmail: string, username: string): Pro
 
   return await sendEmail({
     to: userEmail,
-    subject: 'Welcome to KUCOIN - Your Trading Account is Ready!',
+    subject: 'Welcome to K-VVIP - Your Trading Account is Ready!',
     html
   });
 }
@@ -89,7 +89,7 @@ export async function sendDepositNotificationEmail(userEmail: string, username: 
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8f9fa;">
       <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">KUCOIN</h1>
+          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">K-VVIP</h1>
         </div>
       </div>
       
@@ -121,7 +121,7 @@ export async function sendDepositNotificationEmail(userEmail: string, username: 
 
   return await sendEmail({
     to: userEmail,
-    subject: 'Deposit Received - Pending Approval | KUCOIN',
+    subject: 'Deposit Received - Pending Approval | K-VVIP',
     html
   });
 }
@@ -132,7 +132,7 @@ export async function sendDepositRejectedEmail(userEmail: string, username: stri
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8f9fa;">
       <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">KUCOIN</h1>
+          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">K-VVIP</h1>
         </div>
       </div>
       
@@ -170,7 +170,7 @@ export async function sendDepositRejectedEmail(userEmail: string, username: stri
 
   return await sendEmail({
     to: userEmail,
-    subject: 'Deposit Request Declined | KUCOIN',
+    subject: 'Deposit Request Declined | K-VVIP',
     html
   });
 }
@@ -181,7 +181,7 @@ export async function sendDepositApprovedEmail(userEmail: string, username: stri
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8f9fa;">
       <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">KUCOIN</h1>
+          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">K-VVIP</h1>
         </div>
       </div>
       
@@ -214,7 +214,7 @@ export async function sendDepositApprovedEmail(userEmail: string, username: stri
 
   return await sendEmail({
     to: userEmail,
-    subject: 'Deposit Approved - Ready to Trade! | KUCOIN',
+    subject: 'Deposit Approved - Ready to Trade! | K-VVIP',
     html
   });
 }
@@ -225,7 +225,7 @@ export async function sendWithdrawalRequestEmail(userEmail: string, username: st
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8f9fa;">
       <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">KUCOIN</h1>
+          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">K-VVIP</h1>
         </div>
       </div>
       
@@ -257,7 +257,7 @@ export async function sendWithdrawalRequestEmail(userEmail: string, username: st
 
   return await sendEmail({
     to: userEmail,
-    subject: 'Withdrawal Request Received | KUCOIN',
+    subject: 'Withdrawal Request Received | K-VVIP',
     html
   });
 }
@@ -268,7 +268,7 @@ export async function sendWithdrawalApprovedEmail(userEmail: string, username: s
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8f9fa;">
       <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">KUCOIN</h1>
+          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">K-VVIP</h1>
         </div>
       </div>
       
@@ -300,7 +300,7 @@ export async function sendWithdrawalApprovedEmail(userEmail: string, username: s
 
   return await sendEmail({
     to: userEmail,
-    subject: 'Withdrawal Approved & Processed | KUCOIN',
+    subject: 'Withdrawal Approved & Processed | K-VVIP',
     html
   });
 }
@@ -311,7 +311,7 @@ export async function sendWithdrawalRejectedEmail(userEmail: string, username: s
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8f9fa;">
       <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">KUCOIN</h1>
+          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">K-VVIP</h1>
         </div>
       </div>
       
@@ -349,7 +349,7 @@ export async function sendWithdrawalRejectedEmail(userEmail: string, username: s
 
   return await sendEmail({
     to: userEmail,
-    subject: 'Withdrawal Request Declined | KUCOIN',
+    subject: 'Withdrawal Request Declined | K-VVIP',
     html
   });
 }
@@ -360,7 +360,7 @@ export async function sendTradeNotificationEmail(userEmail: string, username: st
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8f9fa;">
       <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">KUCOIN</h1>
+          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">K-VVIP</h1>
         </div>
       </div>
       
@@ -400,7 +400,7 @@ export async function sendTradeNotificationEmail(userEmail: string, username: st
 
   return await sendEmail({
     to: userEmail,
-    subject: `Trade Placed: ${pair} ${tradeType.toUpperCase()} | KUCOIN`,
+    subject: `Trade Placed: ${pair} ${tradeType.toUpperCase()} | K-VVIP`,
     html
   });
 }
@@ -414,7 +414,7 @@ export async function sendPasswordResetEmail(userEmail: string, username: string
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8f9fa;">
       <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">KUCOIN</h1>
+          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">K-VVIP</h1>
         </div>
       </div>
       
@@ -452,7 +452,7 @@ export async function sendPasswordResetEmail(userEmail: string, username: string
 
   return await sendEmail({
     to: userEmail,
-    subject: 'Reset Your Password | KUCOIN',
+    subject: 'Reset Your Password | K-VVIP',
     html
   });
 }
@@ -463,17 +463,17 @@ export async function sendMigrationAnnouncementEmail(userEmail: string, username
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8f9fa;">
       <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">KUCOIN VIP</h1>
+          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">K-VVIP</h1>
         </div>
       </div>
       
       <div style="background: white; padding: 30px; border-radius: 10px; margin-top: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-        <h2 style="color: #1a1a2e; margin-top: 0;">Migration Successful – Welcome to the New KuCoin VIP Interface</h2>
+        <h2 style="color: #1a1a2e; margin-top: 0;">Migration Successful – Welcome to the New K-VVIP Interface</h2>
         <p style="color: #666; font-size: 16px; line-height: 1.6;">
           Dear Valued User,
         </p>
         <p style="color: #666; font-size: 16px; line-height: 1.6;">
-          We're pleased to inform you that your account has been successfully migrated to the new KuCoin VIP platform interface.
+          We're pleased to inform you that your account has been successfully migrated to the new K-VVIP platform interface.
         </p>
         
         <div style="background: #e8f5e8; border: 1px solid #c3e6cb; padding: 20px; border-radius: 8px; margin: 20px 0;">
@@ -511,13 +511,13 @@ export async function sendMigrationAnnouncementEmail(userEmail: string, username
         </div>
         
         <p style="color: #666; font-size: 16px; line-height: 1.6; text-align: center;">
-          Thank you for your trust and welcome to a better KuCoin VIP experience.
+          Thank you for your trust and welcome to a better K-VVIP experience.
         </p>
       </div>
       
       <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); padding: 20px; border-radius: 10px; margin-top: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <p style="color: white; font-size: 14px; margin: 0;">
-          — KuCoin VIP Team<br>
+          — K-VVIP Team<br>
           If you have any questions, contact our support team.
         </p>
       </div>
@@ -526,7 +526,7 @@ export async function sendMigrationAnnouncementEmail(userEmail: string, username
 
   return await sendEmail({
     to: userEmail,
-    subject: 'Migration Successful – Welcome to the New KuCoin VIP Interface',
+    subject: 'Migration Successful – Welcome to the New K-VVIP Interface',
     html
   });
 }
@@ -543,7 +543,7 @@ export async function sendTradeResultEmail(userEmail: string, username: string, 
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8f9fa;">
       <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">KUCOIN</h1>
+          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">K-VVIP</h1>
         </div>
       </div>
       
@@ -589,7 +589,7 @@ export async function sendTradeResultEmail(userEmail: string, username: string, 
 
   return await sendEmail({
     to: userEmail,
-    subject: `Trade ${resultText}: ${pair} ${pnl} | KUCOIN`,
+    subject: `Trade ${resultText}: ${pair} ${pnl} | K-VVIP`,
     html
   });
 }
@@ -611,13 +611,13 @@ export async function sendCreditAlertEmail(userEmail: string, username: string, 
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #1a1a1a; color: #ffffff; padding: 20px; border-radius: 8px;">
       <div style="text-align: center; margin-bottom: 30px;">
         <h1 style="color: #00d4aa; margin: 0; font-size: 24px;">💰 Credit Alert</h1>
-        <p style="color: #cccccc; font-size: 16px; margin: 10px 0 0 0;">KUCOIN VIP</p>
+        <p style="color: #cccccc; font-size: 16px; margin: 10px 0 0 0;">K-VVIP</p>
       </div>
       
       <div style="background-color: #2a2a2a; padding: 20px; border-radius: 6px; margin-bottom: 20px;">
         <p style="margin: 0 0 15px 0; font-size: 16px;">Dear ${username},</p>
         
-        <p style="margin: 0 0 20px 0; line-height: 1.5;">We're pleased to inform you that your KuCoin VIP account has been successfully credited.</p>
+        <p style="margin: 0 0 20px 0; line-height: 1.5;">We're pleased to inform you that your K-VVIP account has been successfully credited.</p>
         
         <div style="background-color: #0f3728; border-left: 4px solid #00d4aa; padding: 20px; border-radius: 4px; margin: 20px 0;">
           <p style="margin: 0 0 12px 0; font-weight: bold; color: #00d4aa; font-size: 18px;">Credit Details:</p>
@@ -629,9 +629,9 @@ export async function sendCreditAlertEmail(userEmail: string, username: string, 
         
         <p style="margin: 20px 0; line-height: 1.5;">You can view your updated balance and transaction details by logging into your dashboard.</p>
         
-        <p style="margin: 15px 0 0 0;">Thank you for choosing KuCoin VIP.</p>
+        <p style="margin: 15px 0 0 0;">Thank you for choosing K-VVIP.</p>
         
-        <p style="margin: 15px 0 0 0;">Best regards,<br>KuCoin VIP Team</p>
+        <p style="margin: 15px 0 0 0;">Best regards,<br>K-VVIP Team</p>
       </div>
       
       <div style="text-align: center; color: #888888; font-size: 12px;">
@@ -642,7 +642,7 @@ export async function sendCreditAlertEmail(userEmail: string, username: string, 
 
   return await sendEmail({
     to: userEmail,
-    subject: 'Credit Alert: 1,500 USDT Received in Your KuCoin VIP Account',
+    subject: 'Credit Alert: 1,500 USDT Received in Your K-VVIP Account',
     html
   });
 }

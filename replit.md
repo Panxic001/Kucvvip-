@@ -1,8 +1,8 @@
-# KUCOIN VIP Trading Platform
+# K-VVIP Trading Platform
 
 ## Overview
 
-KUCOIN VIP is a comprehensive cryptocurrency trading platform built with a modern full-stack architecture. The application provides real-time trading capabilities, user authentication, wallet management, referral systems, and administrative controls. The platform simulates cryptocurrency trading with configurable win rates and includes comprehensive user management features.
+K-VVIP is a comprehensive cryptocurrency trading platform built with a modern full-stack architecture. The application provides real-time trading capabilities, user authentication, wallet management, referral systems, and administrative controls. The platform simulates cryptocurrency trading with configurable win rates and includes comprehensive user management features.
 
 ## System Architecture
 
@@ -12,7 +12,7 @@ The application follows a monorepo structure with clear separation between clien
 - **Framework**: React 18 with TypeScript
 - **Build Tool**: Vite for fast development and optimized builds
 - **UI Library**: Shadcn/ui components built on Radix UI primitives
-- **Styling**: Tailwind CSS with custom KuCoin branding
+- **Styling**: Tailwind CSS with custom K-VVIP branding
 - **Routing**: Wouter for lightweight client-side routing
 - **State Management**: TanStack Query for server state and caching
 - **Forms**: React Hook Form with Zod validation

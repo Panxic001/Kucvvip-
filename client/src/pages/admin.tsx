@@ -28,6 +28,7 @@ interface User {
   withdrawalBanned: boolean;
   withdrawalBanReason?: string;
   tradeWinRate: string;
+  winPercentage: string;
   createdAt: string;
 }
 
@@ -43,6 +44,11 @@ interface Transaction {
   network?: string;
   transactionHash?: string;
   adminNote?: string;
+  proofFileName?: string;
+  proofFilePath?: string;
+  validationStatus?: string | null;
+  confirmationCount?: number | null;
+  depositWalletAddress?: string | null;
   approvedBy?: number;
   referralBonusProcessed: boolean;
   createdAt: string;
