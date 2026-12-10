@@ -215,7 +215,7 @@ export default function LiveTrading({ setActiveSection }: LiveTradingProps = {})
     placeTradeMutation.mutate({
       tradeType,
       amount: tradeAmount,
-      duration: selectedDuration.toString(),
+      duration: selectedDuration,
       pair: selectedMarket,
     });
   };
