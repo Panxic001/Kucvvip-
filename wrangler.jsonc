@@ -15,6 +15,17 @@
       }
     }
   ],
+  "d1_databases": [
+    {
+      "binding": "KVVIP_DB",
+      "database_name": "kvvip-production",
+      "database_id": "bf26f7c7-a153-441b-aefd-372d69e19ce7",
+      "migrations_dir": "./migrations"
+    }
+  ],
+  "vars": {
+    "D1_PROXY_URL": "https://gatewaykulockvipzdash.com/__internal/d1"
+  },
   "durable_objects": {
     "bindings": [
       {

@@ -37,7 +37,8 @@ import {
 import { trackVisitor } from "./services/visitorTracker";
 import { startDailySummaryJob } from "./services/dailySummaryJob";
 
-const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
+const JWT_SECRET: string = process.env.JWT_SECRET ?? "";
+if (JWT_SECRET.length < 32) throw new Error("JWT_SECRET must be configured with at least 32 characters before the application can start.");
 
 // Create uploads directory if it doesn't exist
 const uploadsDir = path.join(process.cwd(), 'uploads', 'deposit-proofs');
@@ -104,7 +105,7 @@ async function authenticateAdmin(req: AuthRequest, res: Response, next: NextFunc
   }
 
   try {
-    const decoded = jwt.verify(token, JWT_SECRET) as { userId: number };
+    const decoded = jwt.verify(token, JWT_SECRET) as unknown as { userId: number };
     const user = await storage.getUser(decoded.userId);
     
     if (!user || (user.role !== "admin" && user.role !== "super_admin")) {
@@ -1604,7 +1605,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Generate a new token for the target user
       const token = jwt.sign(
         { userId: targetUser.id, username: targetUser.username },
-        process.env.JWT_SECRET || "your-secret-key",
+        JWT_SECRET,
         { expiresIn: "24h" }
       );
       
