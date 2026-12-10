@@ -42,12 +42,32 @@ async function parseD1ProxyRequest(
       sql?: unknown;
       params?: unknown;
       method?: unknown;
+      queries?: Array<{ sql?: unknown; params?: unknown }>;
     };
-    if (
-      typeof body.sql !== "string" ||
-      !Array.isArray(body.params) ||
-      !["all", "get", "run", "values"].includes(String(body.method))
-    ) {
+    if (!["all", "get", "run", "values", "batch"].includes(String(body.method))) {
+      return Response.json({ error: "Invalid D1 proxy request" }, { status: 400 });
+    }
+
+    if (body.method === "batch") {
+      if (!Array.isArray(body.queries)) {
+        return Response.json({ error: "Invalid D1 batch request" }, { status: 400 });
+      }
+      const statements = body.queries.map((query) => {
+        if (!query || typeof query.sql !== "string" || !Array.isArray(query.params)) {
+          throw new Error("Invalid D1 batch statement");
+        }
+        return database.prepare(query.sql).bind(...query.params);
+      });
+      const results = await database.batch(statements);
+      return Response.json({
+        rows: results.map((result) => ({
+          changes: result.meta.changes,
+          lastInsertRowid: result.meta.last_row_id,
+        })),
+      });
+    }
+
+    if (typeof body.sql !== "string" || !Array.isArray(body.params)) {
       return Response.json({ error: "Invalid D1 proxy request" }, { status: 400 });
     }
 
