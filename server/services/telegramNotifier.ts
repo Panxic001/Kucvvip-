@@ -335,7 +335,7 @@ export async function testTelegramConnection(): Promise<boolean> {
   const message = `
 🔔 <b>TELEGRAM ALERTS CONNECTED</b>
 
-Your KuCoin VIP admin alerts are now active.
+Your K-VVIP VIP admin alerts are now active.
 📅 <b>Time:</b> ${formatDate(new Date())}
 `;
   return await sendTelegramMessage(message.trim());
