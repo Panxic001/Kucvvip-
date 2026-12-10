@@ -1,11 +1,8 @@
 import { MailService } from '@sendgrid/mail';
 
-if (!process.env.SENDGRID_API_KEY) {
-  throw new Error("SENDGRID_API_KEY environment variable must be set");
-}
-
-const mailService = new MailService();
-mailService.setApiKey(process.env.SENDGRID_API_KEY!);
+const sendGridApiKey = process.env.SENDGRID_API_KEY;
+const mailService = sendGridApiKey ? new MailService() : null;
+if (sendGridApiKey) mailService!.setApiKey(sendGridApiKey);
 
 const FROM_EMAIL = 'support@lockedkuzoin.vip';
 
@@ -16,6 +13,11 @@ interface EmailParams {
 }
 
 async function sendEmail(params: EmailParams): Promise<boolean> {
+  if (!mailService) {
+    console.warn("Email delivery is disabled: SENDGRID_API_KEY is not configured.");
+    return false;
+  }
+
   try {
     console.log(`Attempting to send email to ${params.to} with subject: ${params.subject}`);
     const response = await mailService.send({
