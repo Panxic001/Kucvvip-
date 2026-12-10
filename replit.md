@@ -1,8 +1,8 @@
-# K-VVIP VIP Trading Platform
+# K-VVIP Trading Platform
 
 ## Overview
 
-K-VVIP VIP is a comprehensive cryptocurrency trading platform built with a modern full-stack architecture. The application provides real-time trading capabilities, user authentication, wallet management, referral systems, and administrative controls. The platform simulates cryptocurrency trading with configurable win rates and includes comprehensive user management features.
+K-VVIP is a comprehensive cryptocurrency trading platform built with a modern full-stack architecture. The application provides real-time trading capabilities, user authentication, wallet management, referral systems, and administrative controls. The platform simulates cryptocurrency trading with configurable win rates and includes comprehensive user management features.
 
 ## System Architecture
 
