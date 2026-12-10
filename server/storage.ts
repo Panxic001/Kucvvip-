@@ -182,7 +182,7 @@ export class DatabaseStorage implements IStorage {
 
   async createTrade(tradeData: InsertTrade & { userId: number }): Promise<Trade> {
     const startTime = new Date();
-    const endTime = new Date(startTime.getTime() + tradeData.duration * 60 * 1000);
+    const endTime = new Date(startTime.getTime() + Number(tradeData.duration) * 60 * 1000);
     const entryPrice = "43250.00";
     
     const [trade] = await db
