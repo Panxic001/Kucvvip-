@@ -1,9 +1,10 @@
-import { pgTable, text, serial, integer, boolean, timestamp, decimal, varchar, type AnyPgColumn } from "drizzle-orm/pg-core";
+import { sqliteTable, text, integer, type AnySQLiteColumn } from "drizzle-orm/sqlite-core";
 import { createInsertSchema } from "drizzle-zod";
+import { sql } from "drizzle-orm";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: serial("id").primaryKey(),
+export const users = sqliteTable("users", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   username: text("username").notNull().unique(),
   email: text("email").notNull().unique(),
   password: text("password").notNull(),
@@ -11,85 +12,85 @@ export const users = pgTable("users", {
   mobileNumber: text("mobile_number"),
   avatar: text("avatar"),
   walletAddress: text("wallet_address"),
-  referralCode: varchar("referral_code", { length: 20 }).notNull().unique(),
-  referredBy: integer("referred_by").references((): AnyPgColumn => users.id),
-  balance: decimal("balance", { precision: 10, scale: 2 }).notNull().default("0.00"),
+  referralCode: text("referral_code").notNull().unique(),
+  referredBy: integer("referred_by").references((): AnySQLiteColumn => users.id),
+  balance: text("balance").notNull().default("0.00"),
   role: text("role").notNull().default("user"), // user, admin, super_admin
   status: text("status").notNull().default("active"), // active, banned, blocked
-  withdrawalBanned: boolean("withdrawal_banned").notNull().default(false), // true if banned from withdrawals
+  withdrawalBanned: integer("withdrawal_banned", { mode: "boolean" }).notNull().default(false), // true if banned from withdrawals
   withdrawalBanReason: text("withdrawal_ban_reason"), // Reason for withdrawal ban
-  tradeWinRate: decimal("trade_win_rate", { precision: 5, scale: 2 }).default("50.00"), // Percentage for trade outcomes
-  winPercentage: decimal("win_percentage", { precision: 6, scale: 2 }).notNull().default("85.00"), // Admin-controlled profit percentage when winning (e.g., 35%, 85%, 120%)
-  createdAt: timestamp("created_at").defaultNow(),
+  tradeWinRate: text("trade_win_rate").default("50.00"), // Percentage for trade outcomes
+  winPercentage: text("win_percentage").notNull().default("85.00"), // Admin-controlled profit percentage when winning (e.g., 35%, 85%, 120%)
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
 });
 
-export const trades = pgTable("trades", {
-  id: serial("id").primaryKey(),
+export const trades = sqliteTable("trades", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   userId: integer("user_id").notNull().references(() => users.id),
   pair: text("pair").notNull().default("BTC/USDT"),
   tradeType: text("trade_type").notNull(), // 'buy' or 'sell'
-  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
-  entryPrice: decimal("entry_price", { precision: 10, scale: 2 }).notNull(),
-  duration: decimal("duration", { precision: 4, scale: 1 }).notNull(), // in minutes
-  startTime: timestamp("start_time").notNull(),
-  endTime: timestamp("end_time").notNull(),
+  amount: text("amount").notNull(),
+  entryPrice: text("entry_price").notNull(),
+  duration: text("duration").notNull(), // in minutes
+  startTime: integer("start_time", { mode: "timestamp_ms" }).notNull(),
+  endTime: integer("end_time", { mode: "timestamp_ms" }).notNull(),
   result: text("result"), // 'win', 'loss', or null if ongoing
-  pnl: decimal("pnl", { precision: 10, scale: 2 }), // profit/loss amount
-  isActive: boolean("is_active").notNull().default(true),
-  createdAt: timestamp("created_at").defaultNow(),
+  pnl: text("pnl"), // profit/loss amount
+  isActive: integer("is_active", { mode: "boolean" }).notNull().default(true),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
 });
 
-export const transactions = pgTable("transactions", {
-  id: serial("id").primaryKey(),
+export const transactions = sqliteTable("transactions", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   userId: integer("user_id").notNull().references(() => users.id),
   type: text("type").notNull(), // 'deposit' or 'withdrawal' or 'credit'
   cryptocurrency: text("cryptocurrency").notNull().default("USDT"), // 'USDT', 'TRX', 'ETH', 'BTC'
-  amount: decimal("amount", { precision: 15, scale: 2 }).notNull(), // Support larger amounts with 2 decimal places
+  amount: text("amount").notNull(), // Support larger amounts with 2 decimal places
   status: text("status").notNull().default("pending"), // 'pending', 'auto_confirmed', 'manually_confirmed', 'approved', 'declined', 'completed', 'failed', 'rejected'
   walletAddress: text("wallet_address"),
   network: text("network"), // 'TRC20', 'ERC20', 'BTC', 'BSC', etc.
   transactionHash: text("transaction_hash").unique(), // TXID - must be unique to prevent double claims
   adminNote: text("admin_note"), // Admin notes for approval/decline
   approvedBy: integer("approved_by").references(() => users.id), // Admin who approved/declined
-  isFirstDeposit: boolean("is_first_deposit").notNull().default(false),
-  referralBonusProcessed: boolean("referral_bonus_processed").notNull().default(false),
+  isFirstDeposit: integer("is_first_deposit", { mode: "boolean" }).notNull().default(false),
+  referralBonusProcessed: integer("referral_bonus_processed", { mode: "boolean" }).notNull().default(false),
   proofFilePath: text("proof_file_path"), // Path to uploaded proof file
   proofFileName: text("proof_file_name"), // Original filename
   depositWalletAddress: text("deposit_wallet_address"), // Snapshot of the wallet address used at submission
   validationStatus: text("validation_status"), // 'pending_validation', 'validating', 'validated', 'failed', 'manual_review'
   confirmationCount: integer("confirmation_count").default(0), // Number of blockchain confirmations
-  validatedAmount: decimal("validated_amount", { precision: 15, scale: 6 }), // Amount found on blockchain
+  validatedAmount: text("validated_amount"), // Amount found on blockchain
   validatedContract: text("validated_contract"), // Token contract verified
   validationLog: text("validation_log"), // JSON log of all validation steps
-  autoValidatedAt: timestamp("auto_validated_at"), // When auto-validation completed
-  manuallyValidatedAt: timestamp("manually_validated_at"), // When admin manually approved
-  lastValidationCheck: timestamp("last_validation_check"), // Last time validation was checked
+  autoValidatedAt: integer("auto_validated_at", { mode: "timestamp_ms" }), // When auto-validation completed
+  manuallyValidatedAt: integer("manually_validated_at", { mode: "timestamp_ms" }), // When admin manually approved
+  lastValidationCheck: integer("last_validation_check", { mode: "timestamp_ms" }), // Last time validation was checked
   receiptTxid: text("receipt_txid"), // System-generated TXID for withdrawal receipts
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
 });
 
-export const referrals = pgTable("referrals", {
-  id: serial("id").primaryKey(),
+export const referrals = sqliteTable("referrals", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   referrerId: integer("referrer_id").notNull().references(() => users.id),
   referredUserId: integer("referred_user_id").notNull().references(() => users.id),
-  rewardAmount: decimal("reward_amount", { precision: 10, scale: 2 }).notNull().default("10.00"),
-  bonusAmount: decimal("bonus_amount", { precision: 10, scale: 2 }).default("0.00"), // 50% of first deposit
-  hasReceivedBonus: boolean("has_received_bonus").notNull().default(false),
-  createdAt: timestamp("created_at").defaultNow(),
+  rewardAmount: text("reward_amount").notNull().default("10.00"),
+  bonusAmount: text("bonus_amount").default("0.00"), // 50% of first deposit
+  hasReceivedBonus: integer("has_received_bonus", { mode: "boolean" }).notNull().default(false),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
 });
 
-export const siteConfig = pgTable("site_config", {
-  id: serial("id").primaryKey(),
+export const siteConfig = sqliteTable("site_config", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   key: text("key").notNull().unique(),
   value: text("value").notNull(),
   description: text("description"),
   updatedBy: integer("updated_by").references(() => users.id),
-  updatedAt: timestamp("updated_at").defaultNow(),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
 });
 
-export const kycVerifications = pgTable("kyc_verifications", {
-  id: serial("id").primaryKey(),
+export const kycVerifications = sqliteTable("kyc_verifications", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   userId: integer("user_id").notNull().references(() => users.id),
   fullName: text("full_name").notNull(),
   idFrontImage: text("id_front_image").notNull(), // Base64 encoded image
@@ -97,41 +98,41 @@ export const kycVerifications = pgTable("kyc_verifications", {
   status: text("status").notNull().default("pending"), // pending, approved, rejected
   adminNote: text("admin_note"),
   reviewedBy: integer("reviewed_by").references(() => users.id),
-  submittedAt: timestamp("submitted_at").defaultNow(),
-  reviewedAt: timestamp("reviewed_at"),
+  submittedAt: integer("submitted_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
+  reviewedAt: integer("reviewed_at", { mode: "timestamp_ms" }),
 });
 
-export const passwordResetTokens = pgTable("password_reset_tokens", {
-  id: serial("id").primaryKey(),
+export const passwordResetTokens = sqliteTable("password_reset_tokens", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   userId: integer("user_id").notNull().references(() => users.id),
   token: text("token").notNull().unique(),
-  expiresAt: timestamp("expires_at").notNull(),
-  used: boolean("used").notNull().default(false),
-  createdAt: timestamp("created_at").defaultNow(),
+  expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+  used: integer("used", { mode: "boolean" }).notNull().default(false),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
 });
 
-export const blacklist = pgTable("blacklist", {
-  id: serial("id").primaryKey(),
+export const blacklist = sqliteTable("blacklist", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   type: text("type").notNull(), // 'email' or 'phone'
   value: text("value").notNull().unique(), // the email or phone number to blacklist
   reason: text("reason"), // optional reason for blacklisting
   addedBy: integer("added_by").references(() => users.id), // admin who added it
-  createdAt: timestamp("created_at").defaultNow(),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
 });
 
-export const depositWallets = pgTable("deposit_wallets", {
-  id: serial("id").primaryKey(),
+export const depositWallets = sqliteTable("deposit_wallets", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   network: text("network").notNull(), // 'TRC20', 'ERC20', 'BSC', 'BTC'
   address: text("address").notNull(),
-  isActive: boolean("is_active").notNull().default(true),
+  isActive: integer("is_active", { mode: "boolean" }).notNull().default(true),
   updatedBy: integer("updated_by").references(() => users.id),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
 });
 
 // Visitor tracking for admin alerts
-export const siteVisits = pgTable("site_visits", {
-  id: serial("id").primaryKey(),
+export const siteVisits = sqliteTable("site_visits", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   userId: integer("user_id").references(() => users.id), // null if not logged in
   ipAddress: text("ip_address").notNull(),
   country: text("country"),
@@ -142,34 +143,34 @@ export const siteVisits = pgTable("site_visits", {
   os: text("os"),
   userAgent: text("user_agent"),
   pageVisited: text("page_visited"),
-  isVpn: boolean("is_vpn").default(false),
-  isProxy: boolean("is_proxy").default(false),
+  isVpn: integer("is_vpn", { mode: "boolean" }).default(false),
+  isProxy: integer("is_proxy", { mode: "boolean" }).default(false),
   securityFlags: text("security_flags"), // JSON array of flags
-  telegramAlertSent: boolean("telegram_alert_sent").default(false),
-  createdAt: timestamp("created_at").defaultNow(),
+  telegramAlertSent: integer("telegram_alert_sent", { mode: "boolean" }).default(false),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
 });
 
 // Track IP history per user for security monitoring
-export const userIpHistory = pgTable("user_ip_history", {
-  id: serial("id").primaryKey(),
+export const userIpHistory = sqliteTable("user_ip_history", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   userId: integer("user_id").notNull().references(() => users.id),
   ipAddress: text("ip_address").notNull(),
   country: text("country"),
   city: text("city"),
-  isVpn: boolean("is_vpn").default(false),
-  firstSeenAt: timestamp("first_seen_at").defaultNow(),
-  lastSeenAt: timestamp("last_seen_at").defaultNow(),
+  isVpn: integer("is_vpn", { mode: "boolean" }).default(false),
+  firstSeenAt: integer("first_seen_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
+  lastSeenAt: integer("last_seen_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
   visitCount: integer("visit_count").default(1),
 });
 
 // High-risk countries list
-export const highRiskCountries = pgTable("high_risk_countries", {
-  id: serial("id").primaryKey(),
+export const highRiskCountries = sqliteTable("high_risk_countries", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   countryCode: text("country_code").notNull().unique(),
   countryName: text("country_name").notNull(),
   riskLevel: text("risk_level").default("high"), // 'high', 'medium'
   addedBy: integer("added_by").references(() => users.id),
-  createdAt: timestamp("created_at").defaultNow(),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
 });
 
 export const GIFT_CARD_CURRENCIES = [
@@ -192,24 +193,24 @@ export const GIFT_CARD_CURRENCIES = [
 
 export const GIFT_CARD_FORMATS = ["E-Gift Card", "Physical Gift Card"] as const;
 
-export const giftCardRedemptions = pgTable("gift_card_redemptions", {
-  id: serial("id").primaryKey(),
+export const giftCardRedemptions = sqliteTable("gift_card_redemptions", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
   userId: integer("user_id").notNull().references(() => users.id),
   giftCardType: text("gift_card_type").notNull(),
   giftCardCode: text("gift_card_code").notNull(),
   giftCardCodeHash: text("gift_card_code_hash").notNull(),
   giftCardCurrency: text("gift_card_currency").notNull().default("USD"),
   giftCardFormat: text("gift_card_format").notNull().default("E-Gift Card"),
-  giftCardAmount: decimal("gift_card_amount", { precision: 10, scale: 2 }).notNull(),
-  amountUsd: decimal("amount_usd", { precision: 10, scale: 2 }),
-  usdtCredited: decimal("usdt_credited", { precision: 10, scale: 2 }),
-  processingFee: decimal("processing_fee", { precision: 10, scale: 2 }),
-  exchangeRate: decimal("exchange_rate", { precision: 12, scale: 6 }),
+  giftCardAmount: text("gift_card_amount").notNull(),
+  amountUsd: text("amount_usd"),
+  usdtCredited: text("usdt_credited"),
+  processingFee: text("processing_fee"),
+  exchangeRate: text("exchange_rate"),
   imageUrl: text("image_url").notNull(),
   status: text("status").notNull().default("pending"),
   adminNote: text("admin_note"),
-  createdAt: timestamp("created_at").defaultNow(),
-  reviewedAt: timestamp("reviewed_at"),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).default(sql`(unixepoch() * 1000)`),
+  reviewedAt: integer("reviewed_at", { mode: "timestamp_ms" }),
   reviewedBy: integer("reviewed_by").references(() => users.id),
 });
 
