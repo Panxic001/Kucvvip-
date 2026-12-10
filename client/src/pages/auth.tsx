@@ -37,11 +37,13 @@ export default function Auth() {
 
     try {
       if (isLogin) {
-        await authManager.login(formData.email, formData.password);
+        const user = await authManager.login(formData.email, formData.password);
         toast({
           title: "Login successful",
           description: "Welcome back to K-VVIP!",
         });
+        setLocation(user.role === "admin" || user.role === "super_admin" ? "/admin" : "/dashboard");
+        return;
       } else {
         await authManager.register({
           username: formData.username,
