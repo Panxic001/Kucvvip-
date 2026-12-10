@@ -258,6 +258,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           email: user.email,
           balance: user.balance,
           referralCode: user.referralCode,
+          role: user.role,
+          status: user.status,
         }
       });
     } catch (error: any) {
@@ -320,6 +322,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           email: user.email,
           balance: user.balance,
           referralCode: user.referralCode,
+          role: user.role,
+          status: user.status,
         }
       });
     } catch (error) {
@@ -343,6 +347,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         walletAddress: user.walletAddress,
         balance: user.balance,
         referralCode: user.referralCode,
+        role: user.role,
+        status: user.status,
       });
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch profile" });
