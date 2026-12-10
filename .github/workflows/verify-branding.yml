@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - rebrand/k-vvip
+      - cloudflare/d1-backend
   pull_request:
     branches:
       - main
@@ -15,6 +16,12 @@ on:
       - 'tsconfig.json'
       - 'vite.config.ts'
       - '.github/workflows/verify-branding.yml'
+      - 'cloudflare/**'
+      - 'wrangler.jsonc'
+      - 'drizzle.config.ts'
+      - 'migrations/**'
+      - '.env.example'
+      - 'CLOUDFLARE_DEPLOYMENT.md'
 jobs:
   verify:
     runs-on: ubuntu-latest
