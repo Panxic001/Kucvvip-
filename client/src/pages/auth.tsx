@@ -40,7 +40,7 @@ export default function Auth() {
         await authManager.login(formData.email, formData.password);
         toast({
           title: "Login successful",
-          description: "Welcome back to K-VVIP VIP!",
+          description: "Welcome back to K-VVIP!",
         });
       } else {
         await authManager.register({
@@ -51,7 +51,7 @@ export default function Auth() {
         });
         toast({
           title: "Registration successful",
-          description: "Welcome to K-VVIP VIP!",
+          description: "Welcome to K-VVIP!",
         });
       }
       setLocation("/dashboard");
@@ -81,7 +81,7 @@ export default function Auth() {
             <LogoIcon size="lg" />
           </div>
           <CardTitle className="text-xl font-bold text-white">
-            {isLogin ? "Welcome Back" : "Join K-VVIP VIP"}
+            {isLogin ? "Welcome Back" : "Join K-VVIP"}
           </CardTitle>
           <p className="text-[var(--kucoin-dark-100)] text-sm">
             {isLogin ? "Sign in to your trading account" : "Create your trading account"}
