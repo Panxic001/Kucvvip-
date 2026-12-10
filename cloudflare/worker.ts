@@ -177,7 +177,7 @@ export class AppContainer extends DurableObject<Env> {
         if (typeof value === "string") runtimeEnv[key] = value;
       }
 
-      runtimeEnv.D1_PROXY_TOKEN ??= await this.getPersistentSecret("d1-proxy-token");
+      runtimeEnv.D1_PROXY_TOKEN = await this.getPersistentSecret("d1-proxy-token");
       runtimeEnv.JWT_SECRET ??= await this.getPersistentSecret("jwt-secret");
 
       container.start({
