@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, boolean, timestamp, decimal, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, timestamp, decimal, varchar, type AnyPgColumn } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -12,7 +12,7 @@ export const users = pgTable("users", {
   avatar: text("avatar"),
   walletAddress: text("wallet_address"),
   referralCode: varchar("referral_code", { length: 20 }).notNull().unique(),
-  referredBy: integer("referred_by").references(() => users.id),
+  referredBy: integer("referred_by").references((): AnyPgColumn => users.id),
   balance: decimal("balance", { precision: 10, scale: 2 }).notNull().default("0.00"),
   role: text("role").notNull().default("user"), // user, admin, super_admin
   status: text("status").notNull().default("active"), // active, banned, blocked
