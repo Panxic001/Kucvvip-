@@ -2,12 +2,77 @@ import { DurableObject } from "cloudflare:workers";
 
 interface Env {
   APP_CONTAINER: DurableObjectNamespace<AppContainer>;
+  KVVIP_DB: D1Database;
+  D1_PROXY_TOKEN: string;
   [key: string]: unknown;
 }
 
 const APP_INSTANCE = "kuvvipgate-app";
 const APP_PORT = 5000;
 const INACTIVITY_TIMEOUT_MS = 10 * 60 * 1000;
+const D1_PROXY_PATH = "/__internal/d1";
+
+function safeTokenEqual(expected: string, actual: string): boolean {
+  const encoder = new TextEncoder();
+  const left = encoder.encode(expected);
+  const right = encoder.encode(actual);
+  if (left.length !== right.length) return false;
+  let difference = 0;
+  for (let index = 0; index < left.length; index++) {
+    difference |= left[index] ^ right[index];
+  }
+  return difference === 0;
+}
+
+async function handleD1Proxy(request: Request, env: Env): Promise<Response> {
+  if (request.method !== "POST") {
+    return new Response("Not found", { status: 404 });
+  }
+
+  const suppliedToken = request.headers.get("x-kvvip-d1-token") ?? "";
+  if (!env.D1_PROXY_TOKEN || !safeTokenEqual(env.D1_PROXY_TOKEN, suppliedToken)) {
+    return new Response("Not found", { status: 404 });
+  }
+
+  try {
+    const body = (await request.json()) as {
+      sql?: unknown;
+      params?: unknown;
+      method?: unknown;
+    };
+    if (
+      typeof body.sql !== "string" ||
+      !Array.isArray(body.params) ||
+      !["all", "get", "run", "values"].includes(String(body.method))
+    ) {
+      return Response.json({ error: "Invalid D1 proxy request" }, { status: 400 });
+    }
+
+    const statement = env.KVVIP_DB.prepare(body.sql).bind(...body.params);
+    if (body.method === "run") {
+      const result = await statement.run();
+      return Response.json({
+        rows: {
+          changes: result.meta.changes,
+          lastInsertRowid: result.meta.last_row_id,
+        },
+      });
+    }
+
+    if (body.method === "get") {
+      const result = await statement.first<Record<string, unknown>>();
+      return Response.json({ rows: result ? Object.values(result) : [] });
+    }
+
+    const result = await statement.all<Record<string, unknown>>();
+    return Response.json({
+      rows: result.results.map((row) => Object.values(row)),
+    });
+  } catch (error) {
+    console.error("K-VVIP D1 proxy query failed", error);
+    return Response.json({ error: "Database query failed" }, { status: 500 });
+  }
+}
 
 export class AppContainer extends DurableObject<Env> {
   private starting: Promise<void> | undefined;
@@ -37,7 +102,7 @@ export class AppContainer extends DurableObject<Env> {
     } catch (error) {
       console.error("kuvvipgate application startup failed", error);
       return new Response(
-        "Kuvvipgate backend is not ready yet. Configure the required application secrets (including DATABASE_URL and SENDGRID_API_KEY) in Cloudflare Worker Settings > Variables and Secrets, then try again.",
+        "K-VVIP backend is not ready yet. Check the Cloudflare Container logs and required application configuration.",
         {
           status: 503,
           headers: {
@@ -59,7 +124,6 @@ export class AppContainer extends DurableObject<Env> {
         HOST: "0.0.0.0",
       };
 
-      // Pass configured Worker variables/secrets into the Node container.
       for (const [key, value] of Object.entries(this.env)) {
         if (typeof value === "string") runtimeEnv[key] = value;
       }
@@ -90,19 +154,21 @@ export class AppContainer extends DurableObject<Env> {
       await new Promise((resolve) => setTimeout(resolve, 200));
     }
 
-    throw new Error("Kuvvipgate application did not become ready on port 5000", {
+    throw new Error("K-VVIP application did not become ready on port 5000", {
       cause: lastError,
     });
   }
 }
 
 export default {
-  fetch(request: Request, env: Env): Promise<Response> {
+  fetch(request: Request, env: Env): Promise<Response> | Response {
+    const url = new URL(request.url);
+    if (url.pathname === D1_PROXY_PATH) {
+      return handleD1Proxy(request, env);
+    }
     return env.APP_CONTAINER.getByName(APP_INSTANCE).fetch(request);
   },
 
-  // Keep the single application instance warm for the existing in-process jobs.
-  // Startup errors are logged but do not make the scheduled Worker invocation fail.
   scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext): void {
     ctx.waitUntil(
       (async () => {
@@ -112,7 +178,7 @@ export default {
           );
           await response.body?.cancel();
         } catch (error) {
-          console.error("kuvvipgate scheduled warm-up skipped", error);
+          console.error("K-VVIP scheduled warm-up skipped", error);
         }
       })(),
     );
