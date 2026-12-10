@@ -4,15 +4,11 @@ The production application is built from this GitHub repository and deployed to 
 
 ## Cloudflare database
 
-Application data is stored in the Cloudflare D1 database `kvvip-production`. The Worker binds it as `KVVIP_DB`. The Container reaches D1 through the authenticated internal Worker endpoint `/__internal/d1`; the proxy token is never committed to GitHub.
+Application data is stored in the Cloudflare D1 database `kvvip-production`. The Worker binds it as `KVVIP_DB`. The Container reaches D1 through the authenticated internal Worker endpoint `/__internal/d1`.
+
+The Durable Object generates and persists a cryptographically random D1 proxy token and JWT signing secret in its own persistent storage. Those values are passed to the Container at startup and are never committed to GitHub or displayed in logs. An optional `JWT_SECRET` Worker secret can override the generated JWT key.
 
 The initial D1 schema is in `migrations/0001_cloudflare_d1.sql`. It creates the 13 application tables from `shared/schema.ts`.
-
-## Required Worker configuration
-
-- `D1_PROXY_TOKEN`: Cloudflare Worker secret shared only with the Container through its runtime environment.
-- `JWT_SECRET`: strong random secret used to sign application authentication tokens.
-- `D1_PROXY_URL`: non-secret Worker variable pointing to `https://gatewaykulockvipzdash.com/__internal/d1`.
 
 ## Optional integrations
 
@@ -21,7 +17,7 @@ The initial D1 schema is in `migrations/0001_cloudflare_d1.sql`. It creates the 
 
 ## Deploy
 
-Cloudflare Workers Builds watches `main`. The build must apply the D1 migrations remotely before deploying the Worker. Do not commit secrets to GitHub.
+Cloudflare Workers Builds watches `main`. The D1 database and initial schema are already provisioned in Cloudflare. Keep future SQL migrations in `migrations/` and apply them to the intended D1 database before deploying Worker code that depends on them.
 
 ## File uploads
 
