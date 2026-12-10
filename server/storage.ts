@@ -1,5 +1,5 @@
 import { users, trades, transactions, referrals, siteConfig, kycVerifications, passwordResetTokens, blacklist, depositWallets, giftCardRedemptions, type User, type InsertUser, type Trade, type InsertTrade, type Transaction, type InsertTransaction, type Referral, type UpdateProfile, type AdminUpdateUser, type AdminTransactionAction, type InsertSiteConfig, type SiteConfig, type KycVerification, type InsertKyc, type KycReview, type Blacklist, type InsertBlacklist, type DepositWallet, type InsertDepositWallet, type GiftCardRedemption } from "@shared/schema";
-import { db } from "./db";
+import { db, executeD1Batch } from "./db";
 import { eq, and, desc, sql, gt } from "drizzle-orm";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
@@ -417,27 +417,21 @@ export class DatabaseStorage implements IStorage {
 
   async deleteUser(userId: number, adminId: number): Promise<void> {
     try {
-      // Use a transaction to ensure all deletions complete or none do
-      await db.transaction(async (tx) => {
-        // Delete user's password reset tokens first
-        await tx.delete(passwordResetTokens).where(eq(passwordResetTokens.userId, userId));
-        // Delete user's KYC verifications
-        await tx.delete(kycVerifications).where(eq(kycVerifications.userId, userId));
-        // Delete user's trades
-        await tx.delete(trades).where(eq(trades.userId, userId));
-        // Delete user's transactions
-        await tx.delete(transactions).where(eq(transactions.userId, userId));
-        // Delete user's referrals (both as referrer and referred)
-        await tx.delete(referrals).where(eq(referrals.referrerId, userId));
-        await tx.delete(referrals).where(eq(referrals.referredUserId, userId));
-        // Finally delete the user
-        await tx.delete(users).where(eq(users.id, userId));
-        
-        console.log(`All data for user ${userId} deleted successfully in transaction`);
-      });
+      // Execute related deletes as one atomic Cloudflare D1 batch.
+      await executeD1Batch([
+        { sql: "DELETE FROM password_reset_tokens WHERE user_id = ?", params: [userId] },
+        { sql: "DELETE FROM kyc_verifications WHERE user_id = ?", params: [userId] },
+        { sql: "DELETE FROM trades WHERE user_id = ?", params: [userId] },
+        { sql: "DELETE FROM transactions WHERE user_id = ?", params: [userId] },
+        { sql: "DELETE FROM referrals WHERE referrer_id = ?", params: [userId] },
+        { sql: "DELETE FROM referrals WHERE referred_user_id = ?", params: [userId] },
+        { sql: "DELETE FROM users WHERE id = ?", params: [userId] },
+      ]);
+
+      console.log("All data for user " + userId + " deleted successfully in transaction");
     } catch (error) {
-      console.error('Error deleting user in transaction:', error);
-      throw new Error('Failed to delete user and associated data');
+      console.error("Error deleting user in transaction:", error);
+      throw new Error("Failed to delete user and associated data");
     }
   }
 
