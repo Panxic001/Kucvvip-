@@ -42,3 +42,15 @@ jobs:
       - name: Production build
         if: always()
         run: npm run build
+      - name: Verify production runtime without development dependencies
+        if: success()
+        run: |
+          npm ci --omit=dev
+          set +e
+          NODE_ENV=production JWT_SECRET="$(printf '%064d' 0)" D1_PROXY_URL="http://127.0.0.1/__internal/d1" D1_PROXY_TOKEN="smoke-test-token" timeout 5s npm start
+          status=$?
+          set -e
+          if [ "$status" -ne 124 ]; then
+            echo "Production server exited before the smoke-test timeout (status: $status)"
+            exit "$status"
+          fi
