@@ -55,7 +55,7 @@ export default function WithdrawalReceipt({ transactionId }: WithdrawalReceiptPr
     
     const receiptText = `
 ═══════════════════════════════════════════════
-            KUCOIN VIP - WITHDRAWAL RECEIPT
+            K-VVIP VIP - WITHDRAWAL RECEIPT
 ═══════════════════════════════════════════════
 
   Status:          APPROVED ✓
@@ -72,7 +72,7 @@ export default function WithdrawalReceipt({ transactionId }: WithdrawalReceiptPr
   Approved:        ${new Date(receipt.updatedAt).toLocaleString()}
 
 ═══════════════════════════════════════════════
-  This is an official receipt from KUCOIN VIP
+  This is an official receipt from K-VVIP VIP
   Trading Platform. Transaction verified.
 ═══════════════════════════════════════════════
 `;
@@ -81,7 +81,7 @@ export default function WithdrawalReceipt({ transactionId }: WithdrawalReceiptPr
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `KUCOIN_VIP_Receipt_${receipt.id}.txt`;
+    a.download = `K-VVIP_VIP_Receipt_${receipt.id}.txt`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -247,10 +247,10 @@ export default function WithdrawalReceipt({ transactionId }: WithdrawalReceiptPr
                 <div className="px-6 pb-6 text-center">
                   <div className="flex items-center justify-center gap-1.5 mb-1">
                     <Shield className="h-3.5 w-3.5 text-[var(--kucoin-primary)]" />
-                    <span className="text-[var(--kucoin-primary)] text-xs font-semibold">KUCOIN VIP</span>
+                    <span className="text-[var(--kucoin-primary)] text-xs font-semibold">K-VVIP VIP</span>
                   </div>
                   <p className="text-[var(--kucoin-dark-100)] text-[10px]">
-                    Official receipt from KUCOIN VIP Trading Platform
+                    Official receipt from K-VVIP VIP Trading Platform
                   </p>
                   <p className="text-[var(--kucoin-dark-100)] text-[10px] mt-0.5">
                     Transaction verified and secured
