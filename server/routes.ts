@@ -66,7 +66,7 @@ const upload = multer({
     if (file.mimetype.startsWith('image/') || file.mimetype === 'application/pdf') {
       cb(null, true);
     } else {
-      cb(new Error('Only image files and PDFs are allowed'), false);
+      cb(new Error('Only image files and PDFs are allowed') as never, false);
     }
   }
 });
@@ -245,7 +245,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         email: user.email,
         phone: user.mobileNumber,
         username: user.username,
-        createdAt: user.createdAt,
+        createdAt: user.createdAt ?? undefined,
         ipAddress: req.ip || req.headers['x-forwarded-for']?.toString(),
       });
       
