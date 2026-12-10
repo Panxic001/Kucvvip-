@@ -463,17 +463,17 @@ export async function sendMigrationAnnouncementEmail(userEmail: string, username
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f8f9fa;">
       <div style="background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
-          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">K-VVIP VIP</h1>
+          <h1 style="margin: 0; font-size: 28px; font-weight: bold; color: white;">K-VVIP</h1>
         </div>
       </div>
       
       <div style="background: white; padding: 30px; border-radius: 10px; margin-top: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-        <h2 style="color: #1a1a2e; margin-top: 0;">Migration Successful – Welcome to the New K-VVIP VIP Interface</h2>
+        <h2 style="color: #1a1a2e; margin-top: 0;">Migration Successful – Welcome to the New K-VVIP Interface</h2>
         <p style="color: #666; font-size: 16px; line-height: 1.6;">
           Dear Valued User,
         </p>
         <p style="color: #666; font-size: 16px; line-height: 1.6;">
-          We're pleased to inform you that your account has been successfully migrated to the new K-VVIP VIP platform interface.
+          We're pleased to inform you that your account has been successfully migrated to the new K-VVIP platform interface.
         </p>
         
         <div style="background: #e8f5e8; border: 1px solid #c3e6cb; padding: 20px; border-radius: 8px; margin: 20px 0;">
@@ -511,13 +511,13 @@ export async function sendMigrationAnnouncementEmail(userEmail: string, username
         </div>
         
         <p style="color: #666; font-size: 16px; line-height: 1.6; text-align: center;">
-          Thank you for your trust and welcome to a better K-VVIP VIP experience.
+          Thank you for your trust and welcome to a better K-VVIP experience.
         </p>
       </div>
       
       <div style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); padding: 20px; border-radius: 10px; margin-top: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
         <p style="color: white; font-size: 14px; margin: 0;">
-          — K-VVIP VIP Team<br>
+          — K-VVIP Team<br>
           If you have any questions, contact our support team.
         </p>
       </div>
@@ -526,7 +526,7 @@ export async function sendMigrationAnnouncementEmail(userEmail: string, username
 
   return await sendEmail({
     to: userEmail,
-    subject: 'Migration Successful – Welcome to the New K-VVIP VIP Interface',
+    subject: 'Migration Successful – Welcome to the New K-VVIP Interface',
     html
   });
 }
@@ -611,13 +611,13 @@ export async function sendCreditAlertEmail(userEmail: string, username: string, 
     <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #1a1a1a; color: #ffffff; padding: 20px; border-radius: 8px;">
       <div style="text-align: center; margin-bottom: 30px;">
         <h1 style="color: #00d4aa; margin: 0; font-size: 24px;">💰 Credit Alert</h1>
-        <p style="color: #cccccc; font-size: 16px; margin: 10px 0 0 0;">K-VVIP VIP</p>
+        <p style="color: #cccccc; font-size: 16px; margin: 10px 0 0 0;">K-VVIP</p>
       </div>
       
       <div style="background-color: #2a2a2a; padding: 20px; border-radius: 6px; margin-bottom: 20px;">
         <p style="margin: 0 0 15px 0; font-size: 16px;">Dear ${username},</p>
         
-        <p style="margin: 0 0 20px 0; line-height: 1.5;">We're pleased to inform you that your K-VVIP VIP account has been successfully credited.</p>
+        <p style="margin: 0 0 20px 0; line-height: 1.5;">We're pleased to inform you that your K-VVIP account has been successfully credited.</p>
         
         <div style="background-color: #0f3728; border-left: 4px solid #00d4aa; padding: 20px; border-radius: 4px; margin: 20px 0;">
           <p style="margin: 0 0 12px 0; font-weight: bold; color: #00d4aa; font-size: 18px;">Credit Details:</p>
@@ -629,9 +629,9 @@ export async function sendCreditAlertEmail(userEmail: string, username: string, 
         
         <p style="margin: 20px 0; line-height: 1.5;">You can view your updated balance and transaction details by logging into your dashboard.</p>
         
-        <p style="margin: 15px 0 0 0;">Thank you for choosing K-VVIP VIP.</p>
+        <p style="margin: 15px 0 0 0;">Thank you for choosing K-VVIP.</p>
         
-        <p style="margin: 15px 0 0 0;">Best regards,<br>K-VVIP VIP Team</p>
+        <p style="margin: 15px 0 0 0;">Best regards,<br>K-VVIP Team</p>
       </div>
       
       <div style="text-align: center; color: #888888; font-size: 12px;">
@@ -642,7 +642,7 @@ export async function sendCreditAlertEmail(userEmail: string, username: string, 
 
   return await sendEmail({
     to: userEmail,
-    subject: 'Credit Alert: 1,500 USDT Received in Your K-VVIP VIP Account',
+    subject: 'Credit Alert: 1,500 USDT Received in Your K-VVIP Account',
     html
   });
 }
