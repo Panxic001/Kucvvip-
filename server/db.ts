@@ -32,6 +32,24 @@ async function executeD1(
   return (await response.json()) as ProxyResult;
 }
 
+export async function executeD1Batch(
+  queries: Array<{ sql: string; params: unknown[] }>,
+): Promise<void> {
+  const response = await fetch(proxyUrl, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "x-kvvip-d1-token": proxyToken,
+    },
+    body: JSON.stringify({ method: "batch", queries }),
+  });
+
+  if (!response.ok) {
+    const message = await response.text();
+    throw new Error("Cloudflare D1 batch failed (" + response.status + "): " + message);
+  }
+}
+
 export const db = drizzle(
   async (sql, params, method) => executeD1(sql, params, method),
   { schema },
