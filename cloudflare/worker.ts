@@ -61,7 +61,7 @@ async function handleD1Proxy(request: Request, env: Env): Promise<Response> {
 
     if (body.method === "get") {
       const result = await statement.first<Record<string, unknown>>();
-      return Response.json({ rows: result ? Object.values(result) : [] });
+      return Response.json({ rows: result ? Object.values(result) : undefined });
     }
 
     const result = await statement.all<Record<string, unknown>>();
